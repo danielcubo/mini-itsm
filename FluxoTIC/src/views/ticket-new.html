@@ -1,0 +1,34 @@
+<div class="card-painel">
+    <h2>Abertura de Novo Chamado TIC</h2>
+    <form id="form-novo-ticket" style="margin-top: 16px;">
+        <div class="form-group">
+            <label for="ticket-assunto">Assunto / Descrição Resumida</label>
+            <input type="text" id="ticket-assunto" required placeholder="Ex: Substituição de Monitor, Falha de Rede...">
+        </div>
+
+        <div class="form-group">
+            <label for="ticket-patrimonio">Nº de Patrimônio (SIGEPAT)</label>
+            <input type="text" id="ticket-patrimonio" placeholder="Ex: PAT-2024-0089">
+        </div>
+
+        <div class="form-group">
+            <label for="ticket-prioridade">Prioridade</label>
+            <select id="ticket-prioridade" class="form-control">
+                <option value="Baixa">Baixa</option>
+                <option value="Média" selected>Média</option>
+                <option value="Alta">Alta</option>
+                <option value="Crítica">Crítica</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="ticket-descricao">Detalhamento da Demanda</label>
+            <textarea id="ticket-descricao" rows="4" placeholder="Descreva o problema ou solicitação em detalhes..."></textarea>
+        </div>
+
+        <div style="display: flex; gap: 12px; margin-top: 20px;">
+            <button type="submit" class="btn-primary">Registrar Chamado</button>
+            <a href="#/tickets" class="btn-secondary" style="display: inline-flex; align-items: center; text-decoration: none;">Cancelar</a>
+        </div>
+    </form>
+</div>

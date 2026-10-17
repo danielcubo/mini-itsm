@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FluxoTIC</title>
+
+    <link rel="stylesheet" href="src/css/style.css">
+</head>
+<body id="app-layout">
+    <!-- Cabeçalho, conteúdo e rodapé serão renderizados dinamicamente pelo roteador -->
+    <header id="app-header">
+        <h1 id="header-title">FluxoTIC</h1>
+        <div id="header-user"></div>
+    </header>
+
+    <div class="layout-container">
+        <!-- Sidebar / Menu dinâmico -->
+        <aside id="app-sidebar">
+            <nav>
+                <ul>
+                    <li><a href="#/tickets">📋 Chamados TIC</a></li>
+                    <li><a href="#/tickets/novo">➕ Novo Chamado</a></li>
+                    <li><a href="#/inventory">💻 Inventário SIGEPAT</a></li>
+                    <li><a href="#/logout">🚪 Sair</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Onde todas as telas serão injetadas -->
+        <main id="app-content">
+            <!-- As views serão injetadas aqui -->
+        </main>
+    </div>
+
+    <!-- Rodapé dinâmico -->
+    <footer id="app-footer">
+        <p id="footer-text">&copy; 2026 FluxoTIC. Todos os direitos reservados.</p>
+    </footer>
+    <script type="module" src="src/js/app.js"></script>
+</body>
+</html>

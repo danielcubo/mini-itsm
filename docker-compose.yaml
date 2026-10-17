@@ -1,0 +1,75 @@
+# ===================================================
+# Mini_ITSM - Orquestração única de todo o ambiente
+# Uso: na pasta mini-itsm, rode `docker compose up --build`
+# Todos os serviços ficam na MESMA rede e se enxergam pelo nome.
+# ===================================================
+services:
+  # 1. Banco de dados (cria cnj_tickets e cnj_inventory)
+  postgres:
+    image: postgres:16-alpine
+    container_name: cnj_db
+    restart: unless-stopped
+    environment:
+      # Os bancos das APIs serão criados em /db/init.sql
+      # Apenas definição de Usuário e Senha do PostgreSQL
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: cnjpassword
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # 2. API SIGETIC (Spring Boot - chamados)
+  sigetic:
+    build: ./SIGETIC
+    container_name: sigetic
+    restart: unless-stopped
+    ports:
+      - "8081:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/cnj_tickets
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: cnjpassword
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # 3. API SIGEPAT (Spring Boot - patrimônio)
+  sigepat:
+    build: ./SIGEPAT
+    container_name: sigepat
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/cnj_inventory
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: cnjpassword
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # 4. Frontend (Nginx + Vanilla JS)
+  frontend:
+    build: ./FluxoTIC
+    container_name: fluxotic
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    volumes:
+      # Desenvolvimento: edite o HTML/JS/CSS e aperte F5 (sem rebuild).
+      # Em produção, remova estas duas linhas: a imagem já contém os arquivos.
+      - ./FluxoTIC/index.html:/usr/share/nginx/html/index.html:ro
+      - ./FluxoTIC/src:/usr/share/nginx/html/src:ro
+    depends_on:
+      - sigetic
+      - sigepat
+
+volumes:
+  pgdata:

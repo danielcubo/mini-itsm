@@ -1,0 +1,27 @@
+<div style="display: flex; justify-content: center; align-items: center; min-height: 80vh;">
+    <div class="card" style="width: 100%; max-width: 420px;">
+        <h2 style="text-align: center; margin-bottom: 8px;">Acesso ao FluxoTIC</h2>
+        <p style="text-align: center; color: #64748b; margin-bottom: 24px;">Controle integrado SIGEPAT e SIGETIC</p>
+
+        <!-- Abas -->
+        <div style="display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">
+            <button id="tab-login" class="btn-secondary" style="flex: 1; font-weight: bold;">Entrar</button>
+            <button id="tab-cadastro" class="btn-secondary" style="flex: 1;">Novo Cadastro</button>
+        </div>
+
+        <div id="auth-alerta" style="display: none; padding: 10px; border-radius: 6px; margin-bottom: 16px; font-size: 0.9rem;"></div>
+
+        <!-- Formulário de Login -->
+        <form id="form-login">
+            <div class="form-group">
+                <label for="login-email">E-mail</label>
+                <input type="email" id="login-email" required autocomplete="email">
+            </div>
+            <div class="form-group">
+                <label for="login-senha">Senha</label>
+                <input type="password" id="login-senha" required autocomplete="current-password">
+            </div>
+            <button type="submit" class="btn-primary" style="width: 100%; margin-top: 12px;">Acessar Sistema</button>
+        </form>
+    </div>
+</div>
