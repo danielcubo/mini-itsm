@@ -134,3 +134,39 @@ Quando eu preciso do maven?
 
 Se eu estiver usando um contêiner, eu não 
 
+
+
+Aula Online: Relações Humanas
+Sexta-feira, 4 de dezembro · 19:00 – 20:00
+Fuso horário: Horário Padrão de Brasília - São Paulo
+Como participar do Google Meet
+Link da videochamada: https://meet.google.com/rvt-ribp-wcu
+
+
+Eu vi um vídeo no youtube sobre os 3 números que mostram a carreira qua a alma busca viver em 2027.
+Número 1: Destino. Vem da soma da minha data de nascimento até sobrar um único número no final.
+Prós: O que veio fazer. O chamado
+  - competência
+Contra: Onde costuma travar
+  - Está longe do próprio destino
+
+
+
+Número 2: Missão. Vem do nome completo. Cada letra vira um número.
+Mostra o caminho prático
+Os tipos de trabalho em que o talento vira dinheiro.
+
+
+
+Número 3: Ano pessoal. Vem da soma do dia e mês do aniversário somados com 2027.
+
+Mostra o ritmo do seu ano. se é ano de começar, construir, aparecer ou colher
+
+
+Segundo o vídeo o:
+Primeiro número: mostra o que a alma veio fazer nesse mundo. O chamado. E também onde costuma travar, quando está longe do próprio destino.
+Segundo número: Mostra o caminho prático. Os tipos de trabalho em que o talento vira dinheiro.
+Terceiro número: Mostra o ritmo. Se é ano de começar, construir, aparecer ou colher.
+
+Faça uma análise com os resultados obtidos.
+
